@@ -21,6 +21,7 @@ const options = [
   '-c', 'protocol.allow=never', '-c', 'submodule.recurse=false',
   '-c', 'core.untrackedCache=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false',
   '-c', 'core.symlinks=false', '-c', 'core.quotePath=false',
+  '-c', 'worktree.useRelativePaths=false',
 ];
 
 /** Internal port. Call sites construct fixed commands, never accept CLI argument arrays directly. */

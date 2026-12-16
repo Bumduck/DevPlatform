@@ -39,7 +39,7 @@ function draft(root, project, id, title, scope, baseSha) {
     schemaVersion: 1, projectId: project.id, id, title, requirements: [title],
     scope: [{ schemaVersion: 1, kind: 'directory', path: scope }], dependencies: [],
     status: 'DRAFT', baseSha, branch: 'feature/' + id,
-    worktree: join(root, 'workspaces', project.id + '.' + id),
+    worktree: join(root, 'workspaces', 'dp-' + project.id + '.' + id),
     executionMode: 'manual', adapterId: 'manual', revision: 0, attempt: 0, candidateHash: null,
   }));
 }
@@ -66,7 +66,15 @@ export function checkState(state, root) {
     for (const item of entry.tasks) {
       const { task, history } = item;
       unwrap(validate('Task', task));
-      ensure(Object.keys(item).length === 2 && Array.isArray(history) && history.length);
+      ensure(same(item, { task, history, workspace: item.workspace }) && Array.isArray(history) && history.length);
+      if (Object.hasOwn(item, 'workspace')) {
+        const { owner, digest, archived } = item.workspace;
+        ensure(same(item.workspace, { owner, digest, archived }) &&
+          typeof owner === 'string' && /^[a-f0-9]{32}$/.test(owner) &&
+          typeof digest === 'string' && /^[a-f0-9]{64}$/.test(digest) && typeof archived === 'boolean');
+        ensure(history.some(e => e.status === 'APPROVED') &&
+          (task.status === 'CANCELLED' || (!archived && task.status === 'APPROVED')));
+      }
       let replay = draft(root, project, task.id, task.title, task.scope[0].path, task.baseSha);
       const first = history[0];
       ensure(same(first, { status: 'DRAFT', at: new Date(first.at).toISOString(), approval: null }));
@@ -121,6 +129,7 @@ export function registry(store, repository) {
       return store.update(state => {
         const entry = findProject(state, pid);
         const item = findTask(entry, id);
+        ensure(!item.workspace || status === 'CANCELLED', 'WORKSPACE_LINKED');
         const at = now();
         const approval = hash ? { schemaVersion: 1, taskId: id, kind: 'plan', subjectHash: hash,
           approvedAt: at, actor, revokedAt: null } : null;

@@ -1,3 +1,5 @@
+import * as worktree from '../adapters/worktree.mjs';
+import { workspaces } from '../application/workspaces.mjs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { stateStore } from '../adapters/state-store.mjs';
@@ -9,13 +11,18 @@ export const localHelp = `  project   add <project> <repo> <game|game-engine> [b
   task      add <project> <task> <title> <directory> | list <project> | show <project> <task>
   task      move <project> <task> <PLANNED|DRAFT|BLOCKED|CANCELLED>
   task      approve <project> <task> <planHash> <actor>
-  git       inspect <project> [relative-path]`;
+  git       inspect <project> [relative-path]
+  worktree  add <project> <task> | list <project> | remove <project> <task> --confirm`;
 
 export function local([group, action, ...args]) {
   try {
     const store = stateStore(process.env.DEVPLATFORM_HOME ?? join(homedir(), '.devplatform'), checkState);
     const app = registry(store, repository);
+    const spaces = workspaces(store, worktree);
     const commands = {
+      'worktree add': [[2], spaces.add],
+      'worktree list': [[1], spaces.list],
+      'worktree remove': [[3], spaces.remove],
       'git inspect': [[1, 2], (pid, path) => repository.inspect(app.project(pid).canonicalRepoPath, path)],
       'project add': [[3, 4], app.addProject],
       'project list': [[0], app.projects],

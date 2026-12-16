@@ -29,7 +29,7 @@ function printDiagnosis() {
 /** @param {string[]} args */
 function main(args) {
   const [command = 'help'] = args;
-  if (['project', 'task', 'git'].includes(command)) return local(args);
+  if (['project', 'task', 'git', 'worktree'].includes(command)) return local(args);
   if (command === 'export') return exportContext(args.slice(1));
   if (args.length > 1) {
     console.error('Unexpected arguments. Run help for usage.');
