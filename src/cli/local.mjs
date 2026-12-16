@@ -8,13 +8,15 @@ import { LocalError } from '../application/errors.mjs';
 export const localHelp = `  project   add <project> <repo> <game|game-engine> [base] | list | show <project>
   task      add <project> <task> <title> <directory> | list <project> | show <project> <task>
   task      move <project> <task> <PLANNED|DRAFT|BLOCKED|CANCELLED>
-  task      approve <project> <task> <planHash> <actor>`;
+  task      approve <project> <task> <planHash> <actor>
+  git       inspect <project> [relative-path]`;
 
 export function local([group, action, ...args]) {
   try {
     const store = stateStore(process.env.DEVPLATFORM_HOME ?? join(homedir(), '.devplatform'), checkState);
     const app = registry(store, repository);
     const commands = {
+      'git inspect': [[1, 2], (pid, path) => repository.inspect(app.project(pid).canonicalRepoPath, path)],
       'project add': [[3, 4], app.addProject],
       'project list': [[0], app.projects],
       'project show': [[1], app.project],
