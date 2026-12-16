@@ -1,9 +1,6 @@
 # 현재 상태
 
-- 기준일: 2026-12-16
-- 버전: bootstrap (v0.1 이전)
-- 완료: 초기 요구사항 30개, 아키텍처/로드맵/작업 백로그, 개발 표준, 병렬/통합 정책, 게임/엔진 프로필, Codex 진입 지침 및 Skills, 시작용 검증 스크립트.
-- 미완료: 플랫폼 CLI 도메인, 저장/예약/Worktree/AI 실행/통합/UI 등 실제 기능 전부.
-- 첫 개발 대상: DP-001. 승인된 범위 안에서 실행. 다음 작업은 별도 승인.
-- 실제 Spiritopia/GameEngine 저장소 변경 없음. GitHub 신규 저장소 생성/업로드, 사용자 Windows/Cloud 검증은 아직 수행하지 않음.
-- 초기 패키지 검증: `BOOTSTRAP_VERIFICATION.md` 참조. 플랫폼 기능 검증과 구분한다.
+- 2026-12-16 기준 **DP-001 완료(DONE)**. Windows 사용자 검증과 최종 승인을 마쳤다. [PR #1](https://github.com/Bumduck/DevPlatform/pull/1)에서 통합 이력을 확인할 수 있다. 패키지는 0.0.0이며 v0.1은 미출시다.
+- [README](README.md)에 따라 AI 없이 `help`, `version`, `doctor`를 실행할 수 있다. Linux에서 Node.js 22.0.0, 22.24.0, 24.22.3으로, Windows에서 사용자가 Node.js 26.15.0으로 각각 테스트 17개를 통과했다.
+- 기준 커밋에 빠진 필수 스킬 문서 6개는 공통 규칙에서 다시 작성했다. 저장소 루트에서 Codex CLI의 목록 인식을 확인했다. 자동 선택과 실제 호출은 미검증이다. [DP-001 작업 결과](docs/development/DP-001-result.md)에 검증 근거와 제약을 기록했다.
+- DP-002는 별도 승인 전까지 미착수다. 도메인 상태 전이, 저장, 예약, worktree 관리, 충돌 자동 감지, AI 실행, 통합 자동화, UI는 구현하지 않았다.

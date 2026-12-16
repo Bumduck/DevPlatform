@@ -14,7 +14,7 @@ Git / StateStore / CommandRunner / AIAdapter / EventLog / Clock
 코어는 Git/프로세스/파일시스템/AI 구체 구현을 직접 호출하지 않는다. 실행 경계는 ports/adapters를 통해 테스트 대역으로 교체 가능해야 한다. 프로젝트는 독립 저장소이며 플랫폼 소스/상태가 게임 실행의 의존성이 되지 않는다.
 
 ## 기술 기준 (초기 결정, 변경 가능)
-- Windows 및 Linux에서 사용할 Node.js >=22, ESM JavaScript + JSDoc; 초기 npm 외부 의존성 없음. TypeScript 전환은 실제 필요 시 ADR과 사용자 승인. Node 버전 확인 및 고정 정책은 DP-001에서 정리한다.
+- Windows 및 Linux에서 사용할 Node.js >=22, ESM JavaScript + JSDoc; 초기 npm 외부 의존성 없음. TypeScript 전환은 실제 필요 시 ADR과 사용자 승인. DP-001은 package.json의 최소 버전과 doctor의 지원 기준을 22로 맞추고 패치 버전은 고정하지 않는다. 실행 버전은 검증 기록에 남긴다.
 - Git CLI를 인자 배열로 호출(셸 문자열 조합 금지). 시간 제한, 종료코드, 로그/출력 크기 제한. 작업 경로 및 실행 파일 검증. Git 버전/기능 탐지.
 - 초기 로컬 상태는 단일 작성자 서비스/CLI와 스키마 버전 있는 JSON을 후보로 한다. 동시성 안전이 입증되기 전 다중 프로세스 쓰기 금지. 원자적 파일 교체, 저널/복구, OS별 검증. 트랜잭션 저장소 필요 시 ADR로 결정(특정 DB 강제 없음).
 - 웹 UI, 네트워크 서비스, 서버 DB는 초기 범위 밖. 추후 코어를 재사용하는 별도 UI/서비스로 구현.
