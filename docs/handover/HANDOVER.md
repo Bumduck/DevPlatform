@@ -8,3 +8,12 @@ AGENTS.md를 직접 전달할 수 있으며 원본 규칙 `docs/standards/DEVELO
 
 ## 작업별 필수 인수인계
 동작 원리 / 파일 및 주요 함수 역할 / 호출 흐름 / 데이터 모델 / 변경 방법 / 테스트 방법 / 디버깅 절차 / 위험 및 제약 / 복구 방법 / 미완료 항목. 사람이 따라 할 수 있는 예시 명령을 제공한다.
+
+## DP-001 직접 유지보수
+
+1. DevPlatform 루트에서 `git status -sb`, `git rev-parse HEAD`로 시작점을 확인한다. 작업별 변경 파일은 [DP-001 결과](../development/DP-001-result.md)를 참고한다. 미추적 파일은 `git diff`에 나오지 않으므로 `git status --short -uall`로 함께 확인한다.
+2. `node src/cli/index.mjs doctor`로 npm 출력 없이 진단한다. CLI의 `main`이 명령과 인자 수를 확인하고 `printDiagnosis`가 애플리케이션의 `doctor(localRuntime)` 결과를 표시한다. 작업 상태나 설정 파일을 저장하지 않는다.
+3. 진단 결과는 `{ ok, nodeVersion, nodeSupported, git }`이다. `git.status`는 성공 시 `ok`와 숫자 버전 `version`, 실행 파일 누락 시 `missing`, 그 외 오류 시 `failed`를 사용한다. 지원되는 Node와 Git 확인이 모두 성공해야 `ok`가 참이다.
+4. Node 기준을 변경할 때는 `supportsNode`, package.json의 engines, 부트스트랩 조건, CLI 안내와 경계값 테스트를 함께 점검한다. Git 출력 형식은 `interpretGitVersion`과 `tests/local-runtime.test.mjs`에서 확인한다. 애플리케이션 테스트에는 실제 프로세스 대신 `{ nodeVersion, checkGit }` 대역을 전달한다.
+5. 진단 실패 시 같은 터미널에서 `node --version`, `git --version`을 실행한다. Git 누락 시 설치와 PATH를, 그 외 실패 시 비표준 출력, 실행 권한과 응답 시간을 점검한다. 어댑터는 셸 없이 5초 제한과 표준 출력 4096바이트 한도를 적용한다. 필요하면 IDE에서 `doctor`와 `interpretGitVersion`에 중단점을 둔다. 환경 변수와 외부 출력 원문을 공유하지 않는다.
+6. `npm test`와 `npm run verify`를 실행한다. 회귀가 발생하면 작업 전 상태와 차이를 비교해 해당 변경만 수동으로 복구하고 다시 검증한다. 공통 파일이나 다른 작업과 겹치면 편집을 멈추고 [충돌 절차](../workflows/CONCURRENCY.md)를 따른다. 사용자 변경을 일괄 초기화하지 않는다.

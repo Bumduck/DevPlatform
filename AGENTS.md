@@ -6,7 +6,7 @@
 1. README, REQUIREMENTS, ARCHITECTURE, CURRENT_STATUS, ROADMAP, TODO 및 공통 규칙을 읽는다.
 2. 현재 git 상태, 브랜치, HEAD, 변경 파일, 작업 ID를 확인한다. 기존 사용자 변경을 보존한다.
 3. 작업 범위, 수정 예정 파일, 의존성, 위험, 검증 및 완료 조건을 정리한다. 중요한 설계 변경/범위 확대는 사용자 승인을 받는다.
-4. 승인된 단일 작업만 수행한다. 첫 작업은 DP-001이다. `START_CODEX.md`를 참고한다.
+4. 승인된 단일 작업만 수행한다. 현재 단계는 `CURRENT_STATUS.md`와 `TODO.md`에서 확인한다. `START_CODEX.md`의 첫 지시는 DP-001 전용이다.
 
 ## 금지 및 필수
 - 승인 없이 main 병합, force push, reset --hard, 다른 worktree 정리, 비밀정보 저장/출력, 외부 유료 서비스 호출 금지.

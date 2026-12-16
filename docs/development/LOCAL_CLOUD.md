@@ -4,10 +4,49 @@
 Node.js 22 이상, Git. PowerShell에서 `node --version`, `git --version`, `npm.cmd run verify`. VS Code/Codex에서 DevPlatform 루트만 연다. npm.ps1 정책을 바꿀 필요 없이 npm.cmd 사용 가능. 환경 변수/토큰을 문서에 복사하지 않는다.
 
 ## Linux/macOS / Codex Cloud
-`node --version`, `git --version`, `npm run verify`. 현재 bootstrap은 외부 의존성 없음. Cloud는 새 DevPlatform 저장소 권한/환경을 직접 연결하고 필요한 경우 사용 가능한 Node 버전을 확인한다. 현재 설치 스크립트로 자동 다운로드하거나 임의 버전을 강제하지 않는다. 실제 프로젝트의 Cloud 권한은 별도 승인.
+`node --version`, `git --version`, `npm run verify`. DP-001은 외부 패키지와 서버가 필요 없다. 저장소 루트에서 `npm run dev -- doctor`로 환경을 확인한다. 오프라인 전체 검증은 `npm --offline run verify`로 실행한다. Node.js는 package.json의 22 이상 조건을 유지하고 패치 버전은 고정하지 않는다. 검증할 때 실제 버전을 기록한다. 실제 프로젝트의 Cloud 권한은 별도 승인.
 
 ## NAS (향후)
 초기에는 로컬 CLI 사용. 원격 대시보드/실행기는 인증, TLS, 네트워크 제한, 실행 격리, 로그 보안, 저장/백업 복구가 검증된 이후 도입한다. 개인 PC의 프로젝트 경로는 NAS에서 자동 접근할 수 없으므로 환경별 경로와 실행기를 명시한다.
 
 ## GitHub
-별도 비공개 저장소 DevPlatform 권장. 빈 저장소에 bootstrap을 최초 커밋. 이후 작업 브랜치 및 PR. 기존 Spiritopia/GameEngine 저장소는 변경하지 않는다. 자동 CI 및 자동 병합은 기본 미사용.
+DevPlatform 전용 저장소의 작업 브랜치를 사용한다. PR과 병합은 승인 절차를 따른다. 기존 Spiritopia/GameEngine 저장소는 변경하지 않는다. 자동 CI 및 자동 병합은 기본 미사용.
+
+## DP-001 Windows 실기 검증 절차
+
+아래는 PowerShell에서 수행할 절차다. Linux에서 검토했으며 Windows 실기 결과는 아직 없다. 현재 변경은 미커밋 상태이므로 DP-001의 미추적 파일과 숨김 디렉터리까지 포함한 작업 사본을 준비한다. 원격 main만 복제하면 이 결과를 재현할 수 없다.
+
+DevPlatform 루트에서 실행한다. 가능하면 한글과 공백이 있는 신뢰하는 경로를 사용한다. Git for Windows의 git.exe를 PATH에서 찾을 수 있어야 한다. npm.cmd를 사용하므로 PowerShell 실행 정책을 바꿀 필요가 없다.
+
+```powershell
+node --version
+npm.cmd --version
+git --version
+git rev-parse HEAD
+git status --short -uall
+Get-ChildItem -Force .agents/skills -Recurse -File -Filter SKILL.md | Select-Object Name, DirectoryName
+
+npm.cmd --offline run dev -- help
+if ($LASTEXITCODE -ne 0) { throw 'help failed' }
+npm.cmd --offline run dev -- version
+if ($LASTEXITCODE -ne 0) { throw 'version failed' }
+npm.cmd --offline run dev -- doctor
+if ($LASTEXITCODE -ne 0) { throw 'doctor failed' }
+npm.cmd --offline run verify
+if ($LASTEXITCODE -ne 0) { throw 'verify failed' }
+git diff --check
+if ($LASTEXITCODE -ne 0) { throw 'diff check failed' }
+git status --short -uall
+```
+
+1. Node.js 22 이상, SKILL.md 6개, 도움말의 세 명령, 패키지 버전 0.0.0을 확인한다.
+2. doctor 출력이 실행한 Node.js와 Git 버전에 맞는지 확인한다. Git의 .windows.1 같은 접미사는 표시하지 않는다.
+3. 필수 파일 26개, 요구사항 30개, 테스트 17개 통과와 실패·건너뜀 0개를 확인한다. 전후 Git 상태가 같아야 한다.
+4. 선택적으로 `node src/cli/index.mjs unknown`을 실행하고 바로 다음 줄에서 `$LASTEXITCODE`가 2인지 확인한다. Git 누락 검사는 자동 테스트가 자식 프로세스에서만 PATH를 변경해 수행한다.
+5. Windows 버전, 도구 버전, 기준 SHA, 미커밋 여부, 종료 코드와 테스트 요약을 기록한다. 실패 시 경로와 민감정보를 제외한 오류 내용을 남긴다.
+
+## 오프라인 실행 범위
+
+Node.js와 npm, Git이 이미 설치된 작업 사본에서는 외부 패키지 설치, 로그인, AI 설정이나 인터넷 연결 없이 세 명령과 `npm --offline run verify`를 실행할 수 있다. npm의 offline 옵션만으로 모든 프로세스의 통신이 차단되지는 않는다. Linux 추가 검증에서는 자식 프로세스까지 IPv4와 IPv6 소켓 생성을 차단했다.
+
+CLI 자체는 스킬 문서를 읽지 않는다. 전체 부트스트랩 검사는 배포 문서인 AGENTS.md, START_CODEX.md, 스킬 6개도 요구한다. 도구 다운로드, 원격 Git 작업, 외부 AI 서비스 연동은 오프라인 검증 범위에 포함되지 않는다.
