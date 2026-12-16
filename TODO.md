@@ -5,9 +5,9 @@
 | ID | 버전 | 작업 | 선행 | 상태 |
 |---|---|---|---|---|
 | DP-001 | 0.1 | 코어 구조, CLI, 검증 명령, 수동 실행 기반 | - | DONE |
-| DP-002 | 0.1 | 도메인 계약 및 상태 전이, JSON 스키마/테스트 | DP-001 | TODO |
-| DP-003 | 0.1 | 수동 작업 컨텍스트 내보내기, 프로필/인수인계 | DP-002 | TODO |
-| DP-004 | 0.1 | AI 없는 개발 검증 및 v0.1 승인 | DP-003 | TODO |
+| DP-002 | 0.1 | 도메인 계약 및 상태 전이, JSON 스키마/테스트 | DP-001 | DONE |
+| DP-003 | 0.1 | 수동 작업 컨텍스트 내보내기, 프로필/인수인계 | DP-002 | DONE |
+| DP-004 | 0.1 | AI 없는 개발 검증 및 v0.1 승인 | DP-003 | DONE |
 | DP-005 | 0.2 | 로컬 프로젝트 등록 및 작업 저장 | DP-004 | TODO |
 | DP-006 | 0.2 | Git 읽기 어댑터와 경계 검증 | DP-005 | TODO |
 | DP-007 | 0.2 | worktree 생성/정리, 사용자 변경 보호 | DP-006 | TODO |
@@ -25,4 +25,4 @@
 | DP-019 | 0.9 | NAS/Cloud/백업/복구 | DP-018 | TODO |
 | DP-020 | 1.0 | 독립성/호환성/안정화 릴리스 | DP-019 | TODO |
 
-DP-001 완료. [PR #1](https://github.com/Bumduck/DevPlatform/pull/1) 및 [작업 결과](docs/development/DP-001-result.md) 참고. DP-002는 미착수이며 별도 승인이 필요하다.
+DP-001 완료. [PR #1](https://github.com/Bumduck/DevPlatform/pull/1) 및 [작업 결과](docs/development/DP-001-result.md) 참고. G02의 DP-002~004 완료. [v0.1.0 릴리스 노트](docs/releases/v0.1.0.md)와 [검증 기록](docs/development/DP-004.md) 참고. DP-005 이후 작업은 미착수다.

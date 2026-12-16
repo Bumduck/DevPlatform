@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "schemaVersion": 1,
+    "id": "sample-game",
+    "name": "샘플 게임",
+    "profile": "game",
+    "baseRef": "main",
+    "policy": ["원본 세이브 샘플을 보존하고 복사본으로 검증한다."]
+  },
+  "task": {
+    "schemaVersion": 1,
+    "id": "GAME-01",
+    "projectId": "sample-game",
+    "title": "이전 버전 세이브 불러오기",
+    "requirements": ["기존 저장 위치와 아이템 수량을 유지한다."],
+    "status": "PLANNED",
+    "dependencies": [],
+    "scope": [{"schemaVersion": 1, "path": "src/save", "kind": "directory"}],
+    "baseSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "branch": "feature/save",
+    "executionMode": "manual",
+    "adapterId": "manual",
+    "revision": 1,
+    "attempt": 0,
+    "candidateHash": null
+  },
+  "handover": {
+    "schemaVersion": 1,
+    "completed": ["호환 조건 정리"],
+    "remaining": ["변환 테스트 작성", "저장 데이터 검증"],
+    "blockers": [],
+    "next": "작업 범위와 기준 SHA를 확인하고 계획 승인을 받는다.",
+    "checks": ["node --test", "샘플 저장 파일을 불러와 아이템 수량 비교"],
+    "evidence": []
+  }
+}

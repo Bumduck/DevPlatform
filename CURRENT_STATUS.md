@@ -1,6 +1,6 @@
 # 현재 상태
 
-- 2026-12-16 기준 **DP-001 완료(DONE)**. Windows 사용자 검증과 최종 승인을 마쳤다. [PR #1](https://github.com/Bumduck/DevPlatform/pull/1)에서 통합 이력을 확인할 수 있다. 패키지는 0.0.0이며 v0.1은 미출시다.
-- [README](README.md)에 따라 AI 없이 `help`, `version`, `doctor`를 실행할 수 있다. Linux에서 Node.js 22.0.0, 22.24.0, 24.22.3으로, Windows에서 사용자가 Node.js 26.15.0으로 각각 테스트 17개를 통과했다.
-- 기준 커밋에 빠진 필수 스킬 문서 6개는 공통 규칙에서 다시 작성했다. 저장소 루트에서 Codex CLI의 목록 인식을 확인했다. 자동 선택과 실제 호출은 미검증이다. [DP-001 작업 결과](docs/development/DP-001-result.md)에 검증 근거와 제약을 기록했다.
-- DP-002는 별도 승인 전까지 미착수다. 도메인 상태 전이, 저장, 예약, worktree 관리, 충돌 자동 감지, AI 실행, 통합 자동화, UI는 구현하지 않았다.
+- **v0.1.0 · DP-001~004 완료**. [DP-001](docs/development/DP-001-result.md)은 [PR #1](https://github.com/Bumduck/DevPlatform/pull/1), G02는 [PR #2](https://github.com/Bumduck/DevPlatform/pull/2)에서 이력을 확인할 수 있다.
+- [도메인과 승인 검사](docs/development/DP-002.md), [작업 지시서와 인수인계](docs/development/DP-003.md), [독립성 및 사용자 검증](docs/development/DP-004.md)을 마쳤다. [릴리스 노트](docs/releases/v0.1.0.md)에서 설치와 사용법을 확인한다.
+- 사용자가 Windows에서 검증한 버전은 0.1.0-rc.1이다. 이후에는 문서와 패키지 버전만 변경했다. 실제 게임·엔진 실행, AI 서비스 연동 및 스킬 자동 선택은 미검증이다.
+- 다음 G03 제안은 DP-005~007이다. 사용자 승인 전이며 아직 시작하지 않았다.

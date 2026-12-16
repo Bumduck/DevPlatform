@@ -1,3 +1,4 @@
+import { exportContext } from './export.mjs';
 import { createRequire } from 'node:module';
 import { doctor } from '../application/doctor.mjs';
 import { localRuntime } from '../adapters/local-runtime.mjs';
@@ -7,7 +8,8 @@ Usage: npm run dev -- <command>
 
   help      Show this help
   version   Print the DevPlatform package version
-  doctor    Check Node.js (>=22) and Git`;
+  doctor    Check Node.js (>=22) and Git
+  export    Create a task brief: export <input.json> [markdown|json] [new-file]`;
 
 function printDiagnosis() {
   const { ok, nodeVersion, nodeSupported, git } = doctor(localRuntime);
@@ -25,6 +27,7 @@ function printDiagnosis() {
 /** @param {string[]} args */
 function main(args) {
   const [command = 'help'] = args;
+  if (command === 'export') return exportContext(args.slice(1));
   if (args.length > 1) {
     console.error('Unexpected arguments. Run help for usage.');
     return 2;
