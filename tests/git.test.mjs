@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
@@ -106,4 +107,10 @@ test('staged gitlinks do not produce a misleading clean report', t => {
   const { repo, git } = sandbox(t);
   git(repo, 'update-index', '--add', '--cacheinfo', '160000,' + git(repo, 'rev-parse', 'HEAD') + ',nested');
   assert.throws(() => inspect(repo), /UNSUPPORTED_SUBMODULE/);
+});
+
+test('the configured timeout terminates an actual stalled child process', t => {
+  const { repo } = sandbox(t);
+  const run = (_, args, options) => spawnSync(process.execPath, ['-e', 'setTimeout(()=>{}, 30000)'], options);
+  assert.throws(() => gitProcess(repo, { timeout: 80, run })(['--version']), /GIT_TIMEOUT/);
 });

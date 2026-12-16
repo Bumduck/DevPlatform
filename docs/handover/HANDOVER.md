@@ -37,3 +37,10 @@ AGENTS.md를 직접 전달할 수 있으며 원본 규칙 `docs/standards/DEVELO
 3. 수동 절차만 바꾸려면 예제 사본의 project.policy와 handover를 편집하고 새 파일명으로 다시 내보낸다. 기본 점검 항목은 templates/profiles.json, Markdown 생성은 src/application/context.mjs, 파일 오류와 종료 코드는 src/cli/export.mjs에서 확인한다.
 4. `node --test tests/contracts.test.mjs tests/workflow.test.mjs`, `node --test tests/context.test.mjs tests/release.test.mjs`와 전체 `npm --offline run verify`를 차례로 실행한다. 실패한 경우 수정한 파일의 diff와 원본 사본을 대조한다. 기존 작업을 덮어쓰거나 공유 브랜치를 초기화하지 않는다.
 5. 인증 정보와 사용자 파일은 인계하지 않는다. 새 기준 SHA와 변경 범위, 남은 검증 및 Windows 사용자 확인 여부를 기록한다. 변경된 후보를 이전 승인으로 병합하지 않는다.
+
+## G03 수동 인수인계
+
+1. 새 사본에서 [후보 실습](../releases/v0.2-rc.md)을 따른다. 상태 경로는 저장소와 분리한다. 소스만 복제해도 기존 프로젝트는 플랫폼을 설치하지 않고 직접 실행할 수 있다.
+2. CLI 변경은 src/cli/local.mjs, 이력과 계획 승인은 application/registry.mjs의 checkState와 step, 기록 실패는 adapters/state-store.mjs의 update를 추적한다. JSON 원본·작업 사본을 먼저 보관하고 [상태 복구](../development/DP-005.md)를 따른다.
+3. 조회 문제는 [Git 경계](../development/DP-006.md)의 검사 순서, 작업 공간 문제는 [소유권과 파일 대조](../development/DP-007.md)의 report와 verify를 확인한다. 작업을 임의로 삭제하거나 다른 도구의 작업 공간을 가져오지 않는다.
+4. `node --test tests/registry.test.mjs tests/git.test.mjs tests/worktree.test.mjs`와 `npm --offline run verify`를 반복한다. 변경이 있다면 새 SHA를 명시하여 검토와 승인을 받는다. Windows 검증 대기 중이며 DP-008은 시작하지 않는다.

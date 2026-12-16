@@ -54,3 +54,7 @@ git status --short -uall
 Node.js와 npm, Git이 이미 설치된 작업 사본에서는 외부 패키지 설치, 로그인, AI 설정이나 인터넷 연결 없이 네 명령과 `npm --offline run verify`를 실행할 수 있다. npm의 offline 옵션만으로 모든 프로세스의 통신이 차단되지는 않는다. Linux 추가 검증에서는 자식 프로세스까지 IPv4와 IPv6 소켓 생성을 차단했다.
 
 CLI 자체는 스킬 문서를 읽지 않는다. 전체 부트스트랩 검사는 배포 문서인 AGENTS.md, START_CODEX.md, 스킬 6개도 요구한다. 도구 다운로드, 원격 Git 작업, 외부 AI 서비스 연동은 오프라인 검증 범위에 포함되지 않는다.
+
+## G03 로컬 검증
+
+[0.2.0-rc.1 절차](../releases/v0.2-rc.md)를 새 사본에서 실행한다. 개인 데이터 폴더와 Git Worktree는 클라우드와 로컬 간에 복사해 재사용하지 않는다. 절대 경로와 Git 관리 정보가 환경마다 다르다. 각 환경에서 독립된 임시 프로젝트와 DEVPLATFORM_HOME으로 검사한다.

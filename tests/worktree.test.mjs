@@ -187,3 +187,21 @@ test('platform directories cannot be nested in a different repository', t => {
   assert.equal(fail('worktree', 'add', 'game', 'T'), 'DATA_INSIDE_REPO');
   assert.equal(existsSync(task.worktree), false);
 });
+
+test('external gitdir is rejected by name before reading a missing backlink', t => {
+  const { plan, add, dir, cancel, denied } = setup(t);
+  plan();
+  const path = add();
+  cancel();
+  writeFileSync(join(path, '.git'), 'gitdir: ' + dir + '\n');
+  assert.equal(denied(), 'UNKNOWN_OWNER');
+  assert.ok(existsSync(join(path, 'file.txt')));
+});
+
+test('case-only branch collision is visible before creation', t => {
+  const { plan, repo, git, list, fail } = setup(t);
+  plan();
+  git(repo, 'branch', 'feature/t');
+  assert.equal(list()[0].status, 'MISMATCH');
+  assert.equal(fail('worktree', 'add', 'game', 'T'), 'BRANCH_EXISTS');
+});

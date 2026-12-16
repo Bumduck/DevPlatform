@@ -9,6 +9,7 @@ import { baseCommit, changes, openRepository, worktrees } from './repository.mjs
 const exists = path => !!lstatSync(path, { throwIfNoEntry: false });
 const eq = (a, b) => key(a) === key(b);
 const refs = git => git('for-each-ref', '--format=%(refname:strip=2)', 'refs/heads').split(/\r?\n/);
+const hasBranch = (branches, name) => branches.some(ref => ref.toLowerCase() === name.toLowerCase());
 const lines = text => text.split('\0').filter(Boolean);
 const location = task => dirname(dirname(task.worktree));
 
@@ -29,7 +30,9 @@ function adminPath(root, path, original) {
   directory(path);
   const pointer = smallFile(join(path, '.git'));
   ensure(pointer.startsWith('gitdir: ') && isAbsolute(pointer.slice(8)), 'UNKNOWN_OWNER');
-  const admin = directory(pointer.slice(8));
+  const target = pointer.slice(8);
+  ensure(eq(dirname(resolve(target)), join(root, '.git', 'worktrees')), 'UNKNOWN_OWNER');
+  const admin = directory(target);
   const backlink = smallFile(join(admin, 'gitdir'));
   ensure(isAbsolute(backlink) && eq(dirname(admin), join(root, '.git', 'worktrees')) &&
     eq(resolve(backlink), join(original, '.git')) &&
@@ -104,7 +107,7 @@ export function create(project, task) {
   const { root, git } = openRepository(project.canonicalRepoPath);
   const path = task.worktree;
   ensure(baseCommit(root, project.baseRef) === task.baseSha, 'BASE_CHANGED');
-  ensure(!refs(git).some(ref => ref.toLowerCase() === task.branch.toLowerCase()), 'BRANCH_EXISTS');
+  ensure(!hasBranch(refs(git), task.branch), 'BRANCH_EXISTS');
   ensure(!worktrees(git).some(w => eq(w.path, path) || w.branch === task.branch), 'GIT_MISMATCH');
   ensure(!lines(git('ls-tree', '-r', '-z', task.baseSha)).some(s => /^(120000|160000) /.test(s)),
     'UNSUPPORTED_TREE');
@@ -130,7 +133,7 @@ export function report(project, items) {
     if (!workspace || workspace.archived) {
       directory(dirname(task.worktree), true);
       const conflict = exists(task.worktree) || trees.some(w => eq(w.path, task.worktree) ||
-        w.branch === task.branch) || (!workspace && branches.includes(task.branch));
+        w.branch === task.branch) || (!workspace && hasBranch(branches, task.branch));
       return { ...row, status: conflict ? 'MISMATCH' : workspace ? 'ARCHIVED' : 'UNLINKED' };
     }
     try {
