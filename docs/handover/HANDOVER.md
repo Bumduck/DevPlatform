@@ -17,3 +17,11 @@ AGENTS.md를 직접 전달할 수 있으며 원본 규칙 `docs/standards/DEVELO
 4. Node 기준을 변경할 때는 `supportsNode`, package.json의 engines, 부트스트랩 조건, CLI 안내와 경계값 테스트를 함께 점검한다. Git 출력 형식은 `interpretGitVersion`과 `tests/local-runtime.test.mjs`에서 확인한다. 애플리케이션 테스트에는 실제 프로세스 대신 `{ nodeVersion, checkGit }` 대역을 전달한다.
 5. 진단 실패 시 같은 터미널에서 `node --version`, `git --version`을 실행한다. Git 누락 시 설치와 PATH를, 그 외 실패 시 비표준 출력, 실행 권한과 응답 시간을 점검한다. 어댑터는 셸 없이 5초 제한과 표준 출력 4096바이트 한도를 적용한다. 필요하면 IDE에서 `doctor`와 `interpretGitVersion`에 중단점을 둔다. 환경 변수와 외부 출력 원문을 공유하지 않는다.
 6. `npm test`와 `npm run verify`를 실행한다. 회귀가 발생하면 작업 전 상태와 차이를 비교해 해당 변경만 수동으로 복구하고 다시 검증한다. 공통 파일이나 다른 작업과 겹치면 편집을 멈추고 [충돌 절차](../workflows/CONCURRENCY.md)를 따른다. 사용자 변경을 일괄 초기화하지 않는다.
+
+## DP-001 검증본과 후속 작업
+
+- [PR #1](https://github.com/Bumduck/DevPlatform/pull/1)의 구현 커밋은 `2023e93427c0da176be02b8a8e223ba9bc1da68c`다. [실행 기록](../development/DP-001-result.md)과 [PowerShell 절차](../development/LOCAL_CLOUD.md)를 함께 참고한다.
+- 병합 후 기존 PC의 작업 사본에서 `git status --short`로 변경을 먼저 확인한다. 변경이 있으면 보존하고 중단한다. `git fetch origin refs/heads/main:refs/remotes/origin/main`으로 단일 브랜치 복제본에서도 main을 가져올 수 있다.
+- 로컬 main이 있으면 `git switch main`, 없으면 `git switch -c main origin/main`을 실행한다. `git merge --ff-only origin/main`이 실패하면 분기 이력을 먼저 확인한다. 강제 동기화하지 않는다.
+- `git rev-parse HEAD`로 병합 커밋을 확인하고 `npm.cmd --offline run verify`를 실행한다. DP-001 기준은 17개 통과, 실패·건너뜀 0개다.
+- 다음 승인 대상은 DP-002의 도메인 계약, 상태 전이, JSON 스키마 및 테스트다. 별도 승인 전에는 시작하지 않는다.

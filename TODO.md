@@ -25,4 +25,4 @@
 | DP-019 | 0.9 | NAS/Cloud/백업/복구 | DP-018 | TODO |
 | DP-020 | 1.0 | 독립성/호환성/안정화 릴리스 | DP-019 | TODO |
 
-현재 **DP-001** 결과 검토 및 사용자 승인 대기. [작업 결과](docs/development/DP-001-result.md) 참고. DP-002는 미착수이며 별도 승인이 필요하다.
+DP-001은 사용자 최종 승인을 받았고 [PR #1](https://github.com/Bumduck/DevPlatform/pull/1)의 통합 검증 중이다. [작업 결과](docs/development/DP-001-result.md) 참고. DP-002는 미착수이며 별도 승인이 필요하다.

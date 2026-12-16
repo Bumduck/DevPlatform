@@ -1,6 +1,7 @@
 # 변경 이력
 
-## DP-001 — 미출시
+## DP-001 — 2026-12-16 · 미출시
+- [PR #1](https://github.com/Bumduck/DevPlatform/pull/1)에서 CLI와 수동 개발 기반을 정리했다. Linux의 세 Node.js 버전과 Windows 사용자 환경에서 각각 17개 테스트를 통과했다. 사용자가 Windows 수동 검증을 마치고 최종 병합을 승인했다.
 - Node.js 내장 기능으로 `help`, `version`, `doctor`와 `npm run dev -- <command>`를 추가했다.
 - 기존 부트스트랩 검사와 테스트를 유지하고 진단 단위 테스트, 임시 저장소 기반 CLI 통합 테스트를 추가했다.
 - 초기 커밋에 없던 필수 스킬 문서 6개를 공통 규칙에서 다시 작성했다. 직접 실행, 오류 처리, 검증 및 인수인계 절차를 갱신했다.

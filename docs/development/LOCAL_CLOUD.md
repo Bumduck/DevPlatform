@@ -14,7 +14,7 @@ DevPlatform 전용 저장소의 작업 브랜치를 사용한다. PR과 병합�
 
 ## DP-001 Windows 실기 검증 절차
 
-아래는 PowerShell에서 수행할 절차다. Linux에서 검토했으며 Windows 실기 결과는 아직 없다. 현재 변경은 미커밋 상태이므로 DP-001의 미추적 파일과 숨김 디렉터리까지 포함한 작업 사본을 준비한다. 원격 main만 복제하면 이 결과를 재현할 수 없다.
+사용자가 Windows PowerShell에서 Node.js 26.15.0, npm 11.21.3, Git 2.46.0.windows.1로 CLI와 전체 테스트를 확인했다. [사용자 검증 기록](DP-001-result.md)을 참고한다. 재검증 시 숨김 디렉터리까지 포함한 Git 작업 사본을 사용하고 HEAD와 작업 상태를 함께 기록한다.
 
 DevPlatform 루트에서 실행한다. 가능하면 한글과 공백이 있는 신뢰하는 경로를 사용한다. Git for Windows의 git.exe를 PATH에서 찾을 수 있어야 한다. npm.cmd를 사용하므로 PowerShell 실행 정책을 바꿀 필요가 없다.
 
