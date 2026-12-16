@@ -40,3 +40,9 @@ Git / StateStore / CommandRunner / AIAdapter / EventLog / Clock
 
 ## 보안 경계
 기본은 로컬 신뢰 사용자. AI 실행은 최소권한 sandbox, 네트워크 제한, 비밀정보 제외 및 별도 승인. 파일 경로는 저장소 경계/실경로/symlink/Windows 대소문자 충돌을 확인한다. 명령은 신뢰된 설정으로만 등록하고 승인 없이 외부 전송, 배포, 병합 금지. 로그에서 비밀정보를 삭제하고 접근 제한. 비신뢰 프로젝트를 자동 실행하지 않는다.
+
+## G02 · 구현한 도메인 경계
+
+[도메인 v1](schemas/domain-v1.schema.json)의 $defs를 `src/domain/contracts.mjs`가 직접 사용한다. 런타임은 이 파일에서 채택한 JSON Schema 2020-12 키워드와 도메인 불변식을 검사한다. 임의의 스키마를 실행하지 않는다. [계약과 전이 사용법](docs/development/DP-002.md)에 입력, 오류와 호환성 정책을 정리했다.
+
+`src/domain/workflow.mjs`는 신뢰할 수 있는 현재 상태와 호출자가 확인한 사실로 새 상태를 계산한다. 계획과 통합 후보에 별도 SHA-256 지문을 사용한다. 예약 가능 여부, 작업 공간 준비, 독립 리뷰와 실제 Git SHA 확인은 호출자 책임이다. 이 계층은 승인자를 인증하거나 저장소, 프로세스, AI, 상태 저장소에 접근하지 않는다.
