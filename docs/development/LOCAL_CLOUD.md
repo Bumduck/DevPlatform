@@ -12,6 +12,10 @@ Node.js 22 이상, Git. PowerShell에서 `node --version`, `git --version`, `npm
 ## GitHub
 DevPlatform 전용 저장소의 작업 브랜치를 사용한다. PR과 병합은 승인 절차를 따른다. 기존 Spiritopia/GameEngine 저장소는 변경하지 않는다. 자동 CI 및 자동 병합은 기본 미사용.
 
+## G02 Windows 검증
+
+[후보 검증 절차](../releases/v0.1-rc.md)에 따라 별도 개발 브랜치의 전체 SHA를 확인한다. G02는 네 명령과 두 프로필을 검증한다. 아래 DP-001 수치와 버전은 이전 구현 커밋에만 적용된다.
+
 ## DP-001 Windows 실기 검증 절차
 
 사용자가 Windows PowerShell에서 Node.js 26.15.0, npm 11.21.3, Git 2.46.0.windows.1로 CLI와 전체 테스트를 확인했다. [사용자 검증 기록](DP-001-result.md)을 참고한다. 재검증 시 숨김 디렉터리까지 포함한 Git 작업 사본을 사용하고 HEAD와 작업 상태를 함께 기록한다.
@@ -47,6 +51,6 @@ git status --short -uall
 
 ## 오프라인 실행 범위
 
-Node.js와 npm, Git이 이미 설치된 작업 사본에서는 외부 패키지 설치, 로그인, AI 설정이나 인터넷 연결 없이 세 명령과 `npm --offline run verify`를 실행할 수 있다. npm의 offline 옵션만으로 모든 프로세스의 통신이 차단되지는 않는다. Linux 추가 검증에서는 자식 프로세스까지 IPv4와 IPv6 소켓 생성을 차단했다.
+Node.js와 npm, Git이 이미 설치된 작업 사본에서는 외부 패키지 설치, 로그인, AI 설정이나 인터넷 연결 없이 네 명령과 `npm --offline run verify`를 실행할 수 있다. npm의 offline 옵션만으로 모든 프로세스의 통신이 차단되지는 않는다. Linux 추가 검증에서는 자식 프로세스까지 IPv4와 IPv6 소켓 생성을 차단했다.
 
 CLI 자체는 스킬 문서를 읽지 않는다. 전체 부트스트랩 검사는 배포 문서인 AGENTS.md, START_CODEX.md, 스킬 6개도 요구한다. 도구 다운로드, 원격 Git 작업, 외부 AI 서비스 연동은 오프라인 검증 범위에 포함되지 않는다.

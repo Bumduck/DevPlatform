@@ -121,3 +121,13 @@ test('quoted credential keys and CLI flags are blocked before either renderer', 
     }
   }
 });
+
+test('validated portable snapshot is independent of subsequent edits to source fields', () => {
+  const source = load('game');
+  const context = buildContext(source).value;
+  const brief = renderMarkdown(context);
+  source.handover.checks.push('unreviewed');
+  source.project.policy.length = 0;
+  source.task.scope[0].path = 'other';
+  assert.equal(renderMarkdown(context), brief);
+});

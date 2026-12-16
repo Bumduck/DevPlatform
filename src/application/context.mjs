@@ -44,7 +44,7 @@ export function buildContext(input) {
   }
   const context = { schemaVersion: 1, project, task, handover: h.value, profileChecks };
   if (containsSecret(context)) return failure('SENSITIVE_INPUT', '$');
-  return success(context);
+  return success(structuredClone(context));
 }
 
 /** Render validated values as indented literal text, never as executable instructions. */

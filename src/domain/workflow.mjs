@@ -61,7 +61,7 @@ export function transition(project, task, next, facts = {}) {
   const from = task.status;
   const cancel = next === 'CANCELLED' && !['MERGED', 'DONE', 'CANCELLED'].includes(from);
   if (!cancel && !edges[from].includes(next)) return failure('INVALID_TRANSITION', '$.status');
-  const move = (changes = {}) => validate('Task', { ...task, status: next, ...changes });
+  const move = (changes = {}) => validate('Task', { ...structuredClone(task), status: next, ...changes });
   if (cancel) return move({ candidateHash: null });
   // Withdrawal must remain possible even when the previous approval is no longer valid.
   if (next === 'REVIEW' && from === 'AWAITING_APPROVAL') {
@@ -83,7 +83,9 @@ export function transition(project, task, next, facts = {}) {
     return failure('RESERVATION_BLOCKED', '$.scope');
   }
   if (from === 'RESERVED' && facts.workspaceReady !== true) return failure('WORKSPACE_REQUIRED', '$.workspace');
-  if (next === 'INTEGRATING' && facts.reviewPassed !== true) return failure('REVIEW_REQUIRED', '$.review');
+  if (['INTEGRATING', 'AWAITING_APPROVAL', 'MERGED'].includes(next) && facts.reviewPassed !== true) {
+    return failure('REVIEW_REQUIRED', '$.review');
+  }
   if (next === 'AWAITING_APPROVAL' || next === 'MERGED') {
     const final = subjectHash(project, task, 'integration', facts.candidate);
     if (!final.ok) return final;

@@ -1,5 +1,10 @@
 # 변경 이력
 
+## G02 · 0.1.0-rc.1 · 사용자 확인 대기
+- DP-002에서 버전 1 도메인 계약, 상태 전이 및 두 종류 승인 검사를 추가했다.
+- DP-003에서 게임과 엔진 프로필, 수동 작업 지시서 및 재사용 JSON을 추가했다.
+- DP-004에서 임시 프로젝트 독립성 검사와 [후보 노트](docs/releases/v0.1-rc.md)를 추가했다. Windows 실기와 정식 릴리스는 대기 중이다.
+
 ## DP-001 — 2026-12-16 · 미출시
 - [PR #1](https://github.com/Bumduck/DevPlatform/pull/1)에서 CLI와 수동 개발 기반을 정리했다. Linux의 세 Node.js 버전과 Windows 사용자 환경에서 각각 17개 테스트를 통과했다. 사용자가 Windows 수동 검증을 마치고 최종 병합을 승인했다.
 - Node.js 내장 기능으로 `help`, `version`, `doctor`와 `npm run dev -- <command>`를 추가했다.

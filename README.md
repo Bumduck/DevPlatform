@@ -1,5 +1,7 @@
 # DevPlatform
 
+**v0.1 검증 후보 0.1.0-rc.1** · [릴리스 노트 및 사용자 검증](docs/releases/v0.1-rc.md) · 최종 승인 대기
+
 게임과 게임 엔진을 우선 지원하는 AI 독립형 개인 소프트웨어 개발 플랫폼이다. 로컬 환경 진단, 도메인 계약 검증, 수동 작업 지시서와 인수인계용 JSON 생성을 지원한다. 작업 등록, 병렬 실행, 자동 충돌 관리와 AI 연동은 아직 구현하지 않았다.
 
 ## AI 없이 시작하기
@@ -16,7 +18,7 @@ npm run verify
 ```
 
 - `help`는 네 명령과 사용법을 표시한다. 명령을 생략해도 같은 결과가 나온다.
-- `version`은 `package.json`의 현재 버전 `0.0.0`을 표시한다. 로드맵의 v0.1은 개발 목표다.
+- `version`은 `package.json`의 현재 버전 `0.1.0-rc.1`을 표시한다. 정식 릴리스는 별도 승인 이후 진행한다.
 - `doctor`는 실행 중인 Node.js 버전과 `git --version`의 숫자 버전(예를 들어 2.56.1)을 표시한다. 저장소를 수정하지 않는다. 운영체제가 찾은 Git을 실행하므로 신뢰하는 작업 경로와 PATH를 사용한다. Git을 찾지 못하면 설치와 PATH를 확인한 뒤 터미널을 다시 연다. Node.js 자체가 없으면 CLI를 시작할 수 없다.
 - `verify`는 기존 필수 파일과 요구사항 검사 후 Node 내장 테스트를 모두 실행한다. 파일 누락 시 숨김 디렉터리 `.agents/skills/`가 포함됐는지 확인한다.
 
@@ -42,7 +44,7 @@ node src/cli/index.mjs export ../game-brief.json markdown ../game-brief.md
 
 ## 직접 수정하고 확인하기
 
-명령 처리와 출력은 `src/cli/index.mjs`, 진단 절차는 `src/application/doctor.mjs`, Node 지원 기준은 `src/domain/node-version.mjs`에서 수정한다. 실제 버전 조회는 `src/ports/runtime.mjs` 계약에 맞춰 `src/adapters/local-runtime.mjs`에 둔다. `node --test tests/doctor.test.mjs tests/local-runtime.test.mjs tests/cli.test.mjs`로 변경을 확인한 뒤 전체 검증을 반복한다. [인수인계](docs/handover/HANDOVER.md)와 [DP-001 결과](docs/development/DP-001-result.md)에 디버깅 절차와 검증 범위를 기록했다.
+명령 처리와 출력은 `src/cli/index.mjs`, 진단 절차는 `src/application/doctor.mjs`, Node 지원 기준은 `src/domain/node-version.mjs`에서 수정한다. 실제 버전 조회는 `src/ports/runtime.mjs` 계약에 맞춰 `src/adapters/local-runtime.mjs`에 둔다. `node --test tests/doctor.test.mjs tests/local-runtime.test.mjs tests/cli.test.mjs`로 변경을 확인한 뒤 전체 검증을 반복한다. 계약과 상태 전이는 [DP-002](docs/development/DP-002.md), 수동 내보내기는 [DP-003](docs/development/DP-003.md), 재검증은 [DP-004](docs/development/DP-004.md)를 따른다.
 
 ## 문서 읽는 순서
 - `REQUIREMENTS.md`: 확정 방향과 상세 요구사항

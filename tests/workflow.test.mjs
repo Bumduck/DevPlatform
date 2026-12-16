@@ -94,3 +94,16 @@ test('withdraw a candidate even after policy change or revocation, then require 
   assert.equal(transition(changed, withdrawn.value, 'INTEGRATING', ready).error.code, 'PLAN_APPROVAL_REQUIRED');
   step({ ...task, revision: Number.MAX_SAFE_INTEGER }, 'CANCELLED');
 });
+
+test('task snapshots do not share scope and final transitions require a current review', () => {
+  const draft = structuredClone(task);
+  const result = step(draft, 'PLANNED');
+  result.scope[0].path = 'other';
+  assert.equal(draft.scope[0].path, 'src/save');
+  for (const reviewPassed of [false, undefined]) {
+    const withdrawn = { ...ready, reviewPassed };
+    assert.equal(transition(project, waiting, 'MERGED', withdrawn).error.code, 'REVIEW_REQUIRED');
+    const integrating = { ...planned, status: 'INTEGRATING' };
+    assert.equal(transition(project, integrating, 'AWAITING_APPROVAL', withdrawn).error.code, 'REVIEW_REQUIRED');
+  }
+});

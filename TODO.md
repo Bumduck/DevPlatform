@@ -7,7 +7,7 @@
 | DP-001 | 0.1 | 코어 구조, CLI, 검증 명령, 수동 실행 기반 | - | DONE |
 | DP-002 | 0.1 | 도메인 계약 및 상태 전이, JSON 스키마/테스트 | DP-001 | REVIEW |
 | DP-003 | 0.1 | 수동 작업 컨텍스트 내보내기, 프로필/인수인계 | DP-002 | REVIEW |
-| DP-004 | 0.1 | AI 없는 개발 검증 및 v0.1 승인 | DP-003 | TODO |
+| DP-004 | 0.1 | AI 없는 개발 검증 및 v0.1 승인 | DP-003 | REVIEW |
 | DP-005 | 0.2 | 로컬 프로젝트 등록 및 작업 저장 | DP-004 | TODO |
 | DP-006 | 0.2 | Git 읽기 어댑터와 경계 검증 | DP-005 | TODO |
 | DP-007 | 0.2 | worktree 생성/정리, 사용자 변경 보호 | DP-006 | TODO |
@@ -25,4 +25,4 @@
 | DP-019 | 0.9 | NAS/Cloud/백업/복구 | DP-018 | TODO |
 | DP-020 | 1.0 | 독립성/호환성/안정화 릴리스 | DP-019 | TODO |
 
-DP-001 완료. [PR #1](https://github.com/Bumduck/DevPlatform/pull/1) 및 [작업 결과](docs/development/DP-001-result.md) 참고. [G02 계획](docs/development/G02.md)에 따라 DP-002~004를 순차 검증한다.
+DP-001 완료. [PR #1](https://github.com/Bumduck/DevPlatform/pull/1) 및 [작업 결과](docs/development/DP-001-result.md) 참고. [G02 계획](docs/development/G02.md)에 따라 DP-002~004의 개발 검증 후 Windows 사용자 확인과 최종 승인을 기다린다. DP-005 이후 작업은 미착수다.
