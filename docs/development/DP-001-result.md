@@ -1,6 +1,6 @@
 # DP-001 작업 결과와 인수인계
 
-2026-12-16 · Windows 사용자 검증 및 최종 승인 완료 · [PR #1](https://github.com/Bumduck/DevPlatform/pull/1) 통합 검증 중
+2026-12-16 · DONE · Windows 사용자 검증 및 최종 승인 완료 · [PR #1](https://github.com/Bumduck/DevPlatform/pull/1)
 
 ## 기준과 계획
 
@@ -107,7 +107,7 @@ Windows의 정확한 OS 빌드, 운영체제 수준의 네트워크 차단, 강�
 
 ### DP-001 완료 조건 대조
 
-- 구현 커밋은 `2023e93427c0da176be02b8a8e223ba9bc1da68c`다. 원격 main의 `9595e8a3456ab9ab22738d75927889ff0c5b8b1b`에서 분기했다. 병합 전 Git 트리 비교로 구현 이후의 차이를 문서로 제한한다.
+- 구현 커밋은 `2023e93427c0da176be02b8a8e223ba9bc1da68c`다. 원격 main의 `9595e8a3456ab9ab22738d75927889ff0c5b8b1b`에서 분기했다. 구현 이후 Git 변경 범위는 아래 여섯 문서다.
 - 세 명령과 오류 처리, 독립 실행, 기존 부트스트랩 유지, README 실행 절차와 인수인계를 확인했다. Linux 기본 환경에서 `npm --offline run verify`를 재실행해 17개가 모두 통과했다. `node --check`와 `git diff --check`도 종료 0이었다.
 - 독립 리뷰에서 발견된 Git RC 접미사 관련 테스트 오류는 구현 커밋에 수정이 포함됐다. 플랫폼 접미사와 프로세스 오류 회귀 검사를 확인했다. 미해결 중대 지적은 없다.
 - 사용자 검증 이후의 변경은 상태, 백로그, 이력, 검증 절차, 결과 및 인수인계 문서에 한정한다. 관련 요구사항의 DP-001 범위만 다뤘다. 요구사항 ID 30개 검사는 제품 기능 30개 완료를 의미하지 않는다.
@@ -115,6 +115,8 @@ Windows의 정확한 OS 빌드, 운영체제 수준의 네트워크 차단, 강�
 
 ### 통합 검증 기록
 
-- Windows 검증용으로 게시한 구현 커밋과 PR #1의 최초 head가 일치했다. PowerShell 테스트 로그에는 Git SHA와 작업 트리 상태가 포함되지 않았다. 이 로그만으로는 PC 사본의 동일성을 확정할 수 없다.
+- Windows 검증용으로 게시한 구현 커밋과 PR #1의 최초 head가 일치했다. 사용자가 추가로 제출한 PowerShell 출력에서 브랜치는 `feature/dp-001`, HEAD는 `2023e93427c0da176be02b8a8e223ba9bc1da68c`이고 `git status --short` 출력은 비어 있었다. 사용자 확인 시점의 작업 사본이 게시한 구현 커밋과 일치했다.
 - GitHub가 만든 최초 통합 후보 `0dbefbb69a7fdc834145d8bb186c4eee925fb770`은 구현 커밋과 동일한 Git 트리를 가졌다. 충돌이 없었고 변경 범위는 위 25개 파일이었다. 기존 검사와 테스트를 유지했고 외부 라이브러리와 CI 설정을 추가하지 않았다.
 - 해당 후보를 `git archive`로 추출하고 Linux의 임시 HOME과 IP 소켓 차단 환경에서 Git 2.47.3으로 세 명령과 `npm run verify`를 실행했다. Node.js 22.0.0, 22.24.0, 24.22.3 각각 종료 0, 필수 파일 26개와 요구사항 30개 확인, 17개 통과, 실패·취소·건너뜀·TODO 모두 0개였다.
+- 문서 커밋 `cc59146`의 통합 후보 `c852fe800ca2ee3b0d5645eb1fc39971ea26906c`에서도 같은 Linux 세 환경의 전체 테스트가 각각 17개 통과했다. Windows 검증 이후 변경한 파일은 CURRENT_STATUS.md, TODO.md, CHANGELOG.md, docs/development/DP-001-result.md, docs/development/LOCAL_CLOUD.md, docs/handover/HANDOVER.md다. 실행 코드, 테스트, 스킬 및 패키지 설정은 그대로 유지했다.
+- 사용자 승인은 DP-001에 한정된다. DP-002는 별도 승인을 기다린다.
