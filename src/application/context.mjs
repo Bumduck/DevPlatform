@@ -6,7 +6,7 @@ const fields = ['schemaVersion', 'project', 'task', 'handover', 'profileChecks']
 const credential = /(?:password|secret|token|api[_-]?key)["']?\s*[:=]|--(?:password|token|secret|api[_-]?key)\s+\S|bearer\s+\S+/i;
 const privateData = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\b(?:gh[pousr]_|github_pat_|sk-)[a-z\d_-]{16,}|https?:\/\/[^/\s]+@/i;
 
-function containsSecret(value) {
+export function containsSecret(value) {
   if (typeof value === 'string') return credential.test(value) || privateData.test(value);
   return value !== null && typeof value === 'object' && Object.values(value).some(containsSecret);
 }
