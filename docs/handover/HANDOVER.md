@@ -24,7 +24,7 @@ AGENTS.md를 직접 전달할 수 있으며 원본 규칙 `docs/standards/DEVELO
 - 병합 후 기존 PC의 작업 사본에서 `git status --short`로 변경을 먼저 확인한다. 변경이 있으면 보존하고 중단한다. `git fetch origin refs/heads/main:refs/remotes/origin/main`으로 단일 브랜치 복제본에서도 main을 가져올 수 있다.
 - 로컬 main이 있으면 `git switch main`, 없으면 `git switch -c main origin/main`을 실행한다. `git merge --ff-only origin/main`이 실패하면 분기 이력을 먼저 확인한다. 강제 동기화하지 않는다.
 - `git rev-parse HEAD`로 병합 커밋을 확인하고 `npm.cmd --offline run verify`를 실행한다. DP-001 기준은 17개 통과, 실패·건너뜀 0개다.
-- 이후 G02로 DP-002~004 개발이 승인됐다. 아래 후보 검증 절차를 따른다.
+- 이후 G02에서 DP-002~004와 Windows 사용자 검증을 완료했다.
 
 ## G02 수동 작업 이어받기
 
@@ -32,7 +32,7 @@ AGENTS.md를 직접 전달할 수 있으며 원본 규칙 `docs/standards/DEVELO
 
 ### G02 검증과 수정 위치
 
-1. [후보 노트](../releases/v0.1-rc.md)에 따라 새 폴더에서 검증한다. DP-001의 main 업데이트 절차는 G02 개발 브랜치에 적용하지 않는다.
+1. [정식 릴리스 노트](../releases/v0.1.0.md)를 확인한다. 고정 버전은 새 폴더에 `git clone --branch v0.1.0 --single-branch https://github.com/Bumduck/DevPlatform.git DevPlatform-0.1.0`으로 가져온다. 태그로 복제하면 HEAD가 분리되므로 수정은 승인된 작업 브랜치에서 진행한다. 최신 main 갱신 시에는 위 fast-forward 절차를 사용한다.
 2. 계약 변경은 schemas/domain-v1.schema.json 및 src/domain/contracts.mjs에서 검토한다. 승인 오류는 src/domain/workflow.mjs의 subjectHash, transition에 중단점을 두고 revision, attempt, 기준 SHA, 현재 검토 결과를 대조한다. 중첩된 사본을 수정한 후에는 다시 검증한다.
 3. 수동 절차만 바꾸려면 예제 사본의 project.policy와 handover를 편집하고 새 파일명으로 다시 내보낸다. 기본 점검 항목은 templates/profiles.json, Markdown 생성은 src/application/context.mjs, 파일 오류와 종료 코드는 src/cli/export.mjs에서 확인한다.
 4. `node --test tests/contracts.test.mjs tests/workflow.test.mjs`, `node --test tests/context.test.mjs tests/release.test.mjs`와 전체 `npm --offline run verify`를 차례로 실행한다. 실패한 경우 수정한 파일의 diff와 원본 사본을 대조한다. 기존 작업을 덮어쓰거나 공유 브랜치를 초기화하지 않는다.

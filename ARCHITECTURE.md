@@ -19,11 +19,18 @@ Git / StateStore / CommandRunner / AIAdapter / EventLog / Clock
 - 초기 로컬 상태는 단일 작성자 서비스/CLI와 스키마 버전 있는 JSON을 후보로 한다. 동시성 안전이 입증되기 전 다중 프로세스 쓰기 금지. 원자적 파일 교체, 저널/복구, OS별 검증. 트랜잭션 저장소 필요 시 ADR로 결정(특정 DB 강제 없음).
 - 웹 UI, 네트워크 서비스, 서버 DB는 초기 범위 밖. 추후 코어를 재사용하는 별도 UI/서비스로 구현.
 
-## 데이터 모델 (설계; 구현 전 계약 확정)
+## 데이터 모델과 v0.1.0 구현 범위
+
+표는 설계 개요다. 필수 필드와 타입은 아래 버전 1 스키마를 따른다. v0.1.0에서 실행 기록과 예약은 데이터로만 표현한다. 저장과 작업 공간 관리, 스케줄링 및 AI 실행은 후속 범위다.
+
 | 객체 | 핵심 속성 |
 |---|---|
 | Project | id, name, canonicalRepoPath, profile, baseRef, schemaVersion, policy |
-| Task | id, projectId, title, requirements, status, dependencies[], scope[], baseSha, branch, worktree, executionMode, adapterId |
+| Task | id, projectId, title, requirements, status, dependencies[], scope[], baseSha, branch, worktree, executionMode, adapterId, revision, attempt, candidateHash |
+| Scope | path, kind |
+| Dependency | taskId, dependsOn |
+| Candidate | baseSha, sha, evidence |
+| Handover | completed, remaining, blockers, next, checks, evidence |
 | Reservation | taskId, projectId, normalizedPaths[], acquiredAt, owner, token, generation |
 | Execution | runId, taskId, adapterId, startedAt, endedAt, result, checkpoint, logRef |
 | Evidence | taskId, testedSha, command, exitCode, duration, environment, logRef, outcome |
@@ -41,7 +48,7 @@ Git / StateStore / CommandRunner / AIAdapter / EventLog / Clock
 ## 보안 경계
 기본은 로컬 신뢰 사용자. AI 실행은 최소권한 sandbox, 네트워크 제한, 비밀정보 제외 및 별도 승인. 파일 경로는 저장소 경계/실경로/symlink/Windows 대소문자 충돌을 확인한다. 명령은 신뢰된 설정으로만 등록하고 승인 없이 외부 전송, 배포, 병합 금지. 로그에서 비밀정보를 삭제하고 접근 제한. 비신뢰 프로젝트를 자동 실행하지 않는다.
 
-## G02 · 구현한 도메인 경계
+## G02 · v0.1.0 도메인 경계
 
 [도메인 v1](schemas/domain-v1.schema.json)의 $defs를 `src/domain/contracts.mjs`가 직접 사용한다. 런타임은 이 파일에서 채택한 JSON Schema 2020-12 키워드와 도메인 불변식을 검사한다. 임의의 스키마를 실행하지 않는다. [계약과 전이 사용법](docs/development/DP-002.md)에 입력, 오류와 호환성 정책을 정리했다.
 
