@@ -5,6 +5,7 @@ import { project, task, evidence, candidate, time, approval } from './fixtures/r
 
 const common = { schemaVersion: 1, taskId: task.id };
 const records = {
+  Handover: { schemaVersion: 1, completed: [], remaining: [], blockers: [], next: 'review', checks: ['test'], evidence: [] },
   Project: project, Task: task, Scope: task.scope[0], Evidence: evidence,
   Candidate: candidate, Approval: approval,
   Dependency: { ...common, dependsOn: 'T0' },

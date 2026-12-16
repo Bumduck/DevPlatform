@@ -25,3 +25,7 @@ AGENTS.md를 직접 전달할 수 있으며 원본 규칙 `docs/standards/DEVELO
 - 로컬 main이 있으면 `git switch main`, 없으면 `git switch -c main origin/main`을 실행한다. `git merge --ff-only origin/main`이 실패하면 분기 이력을 먼저 확인한다. 강제 동기화하지 않는다.
 - `git rev-parse HEAD`로 병합 커밋을 확인하고 `npm.cmd --offline run verify`를 실행한다. DP-001 기준은 17개 통과, 실패·건너뜀 0개다.
 - 다음 승인 대상은 DP-002의 도메인 계약, 상태 전이, JSON 스키마 및 테스트다. 별도 승인 전에는 시작하지 않는다.
+
+## G02 수동 작업 이어받기
+
+[DP-002](../development/DP-002.md)의 상태와 승인 계약을 검토하고 [DP-003](../development/DP-003.md)의 예제에 따라 JSON을 복사한다. 계획 변경과 승인 철회 시 이전 승인을 재사용하지 않는다. handover에 현재 중단 지점, 남은 변경, 검증 증거와 차단 사유를 남기고 새 Markdown을 생성한다. 다른 사람이나 도구는 Git 상태와 범위를 독립적으로 대조하고 충돌이 있으면 수정을 중단한다.

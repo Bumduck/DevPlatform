@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "anyOf": [{"$ref": "#/$defs/Project"}, {"$ref": "#/$defs/Scope"}, {"$ref": "#/$defs/Dependency"}, {"$ref": "#/$defs/Task"}, {"$ref": "#/$defs/Reservation"}, {"$ref": "#/$defs/Execution"}, {"$ref": "#/$defs/Evidence"}, {"$ref": "#/$defs/Approval"}, {"$ref": "#/$defs/Event"}, {"$ref": "#/$defs/Candidate"}],
+  "anyOf": [{"$ref": "#/$defs/Project"}, {"$ref": "#/$defs/Scope"}, {"$ref": "#/$defs/Dependency"}, {"$ref": "#/$defs/Task"}, {"$ref": "#/$defs/Reservation"}, {"$ref": "#/$defs/Execution"}, {"$ref": "#/$defs/Evidence"}, {"$ref": "#/$defs/Approval"}, {"$ref": "#/$defs/Event"}, {"$ref": "#/$defs/Candidate"}, {"$ref": "#/$defs/Handover"}],
   "$defs": {
     "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$", "maxLength": 96},
     "text": {"type": "string", "pattern": "\\S", "maxLength": 512},
@@ -141,6 +141,20 @@
         "type": {"$ref": "#/$defs/id"},
         "dataSchemaVersion": {"const": 1},
         "payload": {"$ref": "#/$defs/text"}
+      }
+    },
+    "Handover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "completed", "remaining", "blockers", "next", "checks", "evidence"],
+      "properties": {
+        "schemaVersion": {"const": 1},
+        "completed": {"type": "array", "items": {"$ref": "#/$defs/text"}, "minItems": 0, "maxItems": 128, "uniqueItems": true},
+        "remaining": {"type": "array", "items": {"$ref": "#/$defs/text"}, "minItems": 0, "maxItems": 128, "uniqueItems": true},
+        "blockers": {"type": "array", "items": {"$ref": "#/$defs/text"}, "minItems": 0, "maxItems": 128, "uniqueItems": true},
+        "next": {"$ref": "#/$defs/text"},
+        "checks": {"type": "array", "items": {"$ref": "#/$defs/text"}, "minItems": 1, "maxItems": 128, "uniqueItems": true},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/text"}, "minItems": 0, "maxItems": 128, "uniqueItems": true}
       }
     },
     "Candidate": {

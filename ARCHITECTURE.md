@@ -46,3 +46,7 @@ Git / StateStore / CommandRunner / AIAdapter / EventLog / Clock
 [도메인 v1](schemas/domain-v1.schema.json)의 $defs를 `src/domain/contracts.mjs`가 직접 사용한다. 런타임은 이 파일에서 채택한 JSON Schema 2020-12 키워드와 도메인 불변식을 검사한다. 임의의 스키마를 실행하지 않는다. [계약과 전이 사용법](docs/development/DP-002.md)에 입력, 오류와 호환성 정책을 정리했다.
 
 `src/domain/workflow.mjs`는 신뢰할 수 있는 현재 상태와 호출자가 확인한 사실로 새 상태를 계산한다. 계획과 통합 후보에 별도 SHA-256 지문을 사용한다. 예약 가능 여부, 작업 공간 준비, 독립 리뷰와 실제 Git SHA 확인은 호출자 책임이다. 이 계층은 승인자를 인증하거나 저장소, 프로세스, AI, 상태 저장소에 접근하지 않는다.
+
+## 수동 컨텍스트 전달
+
+`src/cli/export.mjs`는 명시한 UTF-8 파일 하나를 읽고 `src/application/context.mjs`의 buildContext를 호출한다. 버전 1의 Project와 Task에서 로컬 경로 두 필드를 제거하고 Handover 및 `templates/profiles.json` 점검 항목을 묶는다. 계약 검증과 프로젝트 ID 대조가 끝난 결과만 JSON 또는 Markdown으로 표시한다. 사용자 명령을 해석하거나 실행하지 않는다. 승인과 예약 원문은 이 형식에 포함하지 않는다.

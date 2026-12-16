@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "schemaVersion": 1,
+    "id": "sample-engine",
+    "name": "샘플 엔진",
+    "profile": "game-engine",
+    "baseRef": "main",
+    "policy": [
+      "공개 API 변경에는 별도 승인을 받는다."
+    ]
+  },
+  "task": {
+    "schemaVersion": 1,
+    "id": "ENGINE-02",
+    "projectId": "sample-engine",
+    "title": "샘플 씬 종료 시 자원 해제",
+    "requirements": [
+      "씬 재시작 후 메모리 사용량이 증가하지 않는다."
+    ],
+    "status": "PAUSED",
+    "dependencies": [
+      "ENGINE-01"
+    ],
+    "scope": [
+      {
+        "schemaVersion": 1,
+        "path": "src/resources",
+        "kind": "directory"
+      }
+    ],
+    "baseSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "branch": "feature/resources",
+    "executionMode": "manual",
+    "adapterId": "manual",
+    "revision": 1,
+    "attempt": 0,
+    "candidateHash": null
+  },
+  "handover": {
+    "schemaVersion": 1,
+    "completed": [
+      "누수 재현 조건 확인"
+    ],
+    "remaining": [
+      "수명 테스트 보완"
+    ],
+    "blockers": [
+      "샘플 실행 환경 확인 필요"
+    ],
+    "next": "중단 지점과 선행 작업의 완료 여부를 확인한다.",
+    "checks": [
+      "node --test",
+      "샘플 씬 10회 반복 후 메모리 비교"
+    ],
+    "evidence": [
+      "샘플 검증은 미실행"
+    ]
+  }
+}

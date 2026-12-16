@@ -1,6 +1,6 @@
 # DevPlatform
 
-게임과 게임 엔진을 우선 지원하는 AI 독립형 개인 소프트웨어 개발 플랫폼이다. 현재 DP-001에서 제공하는 기능은 도움말, 패키지 버전 조회, 로컬 개발 환경 진단이다. 작업 등록, 병렬 실행, 자동 충돌 관리와 AI 연동은 아직 구현하지 않았다.
+게임과 게임 엔진을 우선 지원하는 AI 독립형 개인 소프트웨어 개발 플랫폼이다. 로컬 환경 진단, 도메인 계약 검증, 수동 작업 지시서와 인수인계용 JSON 생성을 지원한다. 작업 등록, 병렬 실행, 자동 충돌 관리와 AI 연동은 아직 구현하지 않았다.
 
 ## AI 없이 시작하기
 
@@ -15,12 +15,30 @@ npm run dev -- doctor
 npm run verify
 ```
 
-- `help`는 세 명령과 사용법을 표시한다. 명령을 생략해도 같은 결과가 나온다.
+- `help`는 네 명령과 사용법을 표시한다. 명령을 생략해도 같은 결과가 나온다.
 - `version`은 `package.json`의 현재 버전 `0.0.0`을 표시한다. 로드맵의 v0.1은 개발 목표다.
 - `doctor`는 실행 중인 Node.js 버전과 `git --version`의 숫자 버전(예를 들어 2.56.1)을 표시한다. 저장소를 수정하지 않는다. 운영체제가 찾은 Git을 실행하므로 신뢰하는 작업 경로와 PATH를 사용한다. Git을 찾지 못하면 설치와 PATH를 확인한 뒤 터미널을 다시 연다. Node.js 자체가 없으면 CLI를 시작할 수 없다.
 - `verify`는 기존 필수 파일과 요구사항 검사 후 Node 내장 테스트를 모두 실행한다. 파일 누락 시 숨김 디렉터리 `.agents/skills/`가 포함됐는지 확인한다.
 
 CLI 출력만 필요하면 `node src/cli/index.mjs doctor`처럼 직접 호출한다. 성공은 표준 출력과 종료 코드 0, 진단 실패는 표준 오류와 1, 알 수 없는 명령이나 추가 인자는 표준 오류와 2를 반환한다. npm은 명령행을 별도로 표시할 수 있으므로 비밀값을 인자로 넣지 않는다.
+
+## 작업 지시서와 인수인계 파일 만들기
+
+게임과 엔진 예제는 가상 작업이다. 먼저 아래 두 명령으로 화면에서 확인한다.
+
+```sh
+node src/cli/index.mjs export examples/game.json
+node src/cli/index.mjs export examples/game-engine.json
+```
+
+`export <입력.json> [markdown|json] [새 출력 파일]`은 검증한 JSON을 다시 사용할 수 있다. 새 파일 이름을 지정하면 기존 파일은 보존한다. 예를 들어 쓰기 가능한 개인 작업 폴더를 출력 위치로 선택한다.
+
+```sh
+node src/cli/index.mjs export examples/game.json json ../game-brief.json
+node src/cli/index.mjs export ../game-brief.json markdown ../game-brief.md
+```
+
+[입력 항목과 재개 절차](docs/development/DP-003.md)를 따라 프로젝트 규칙, 범위, 기준 SHA, 확인 절차와 남은 일을 기록한다. 입력 명령은 실행되지 않는다. 민감정보를 제외하고 공유 전 직접 검토한다. 사용법 오류는 종료 2, 데이터 오류나 쓰기 실패는 1이다.
 
 ## 직접 수정하고 확인하기
 
