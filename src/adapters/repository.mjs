@@ -49,12 +49,13 @@ function checkConfig(root, command) {
 export function openRepository(path, limits) {
   const root = directory(path);
   const command = gitProcess(root, limits);
-  const git = (...args) => command(args);
-  const version = line(git('--version')).match(/^git version (\d+\.\d+\.\d+)/);
+  const version = line(command(['--version'])).match(/^git version (\d+\.\d+\.\d+)/);
   ensure(version, 'GIT_VERSION');
   const [major, minor] = version[1].split('.').map(Number);
   ensure(major > 2 || (major === 2 && minor >= 37), 'GIT_VERSION');
   checkConfig(root, command);
+  const eol = command.lineEndings();
+  const git = (...args) => command([...eol, ...args]);
   ensure(key(directory(line(git('rev-parse', '--show-toplevel')))) === key(root), 'WRONG_ROOT');
   return { root, git, version: version[1] };
 }
