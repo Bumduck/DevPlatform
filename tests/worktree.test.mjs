@@ -193,9 +193,14 @@ test('external gitdir is rejected by name before reading a missing backlink', t 
   plan();
   const path = add();
   cancel();
-  writeFileSync(join(path, '.git'), 'gitdir: ' + dir + '\n');
+  // Git for Windows can hide .git, which prevents reopening it with the default 'w' flag.
+  const pointer = join(path, '.git');
+  renameSync(pointer, join(dir, 'original-git-link'));
+  const external = 'gitdir: ' + dir + '\n';
+  writeFileSync(pointer, external, { flag: 'wx' });
   assert.equal(denied(), 'UNKNOWN_OWNER');
-  assert.ok(existsSync(join(path, 'file.txt')));
+  assert.equal(readFileSync(pointer, 'utf8'), external);
+  assert.equal(readFileSync(join(path, 'file.txt'), 'utf8'), 'hello\n');
 });
 
 test('case-only branch collision is visible before creation', t => {
