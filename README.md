@@ -1,6 +1,6 @@
 # DevPlatform
 
-**0.2.0-rc.1 · Windows 사용자 검증 대기** · [후보 사용법](docs/releases/v0.2-rc.md) · [G03 검증 기록](docs/development/G03.md) · [이전 정식 버전](docs/releases/v0.1.0.md)
+**v0.2.0** · [릴리스 노트와 설치](docs/releases/v0.2.0.md) · [G03 검증 기록](docs/development/G03.md) · [이전 정식 버전](docs/releases/v0.1.0.md)
 
 게임과 게임 엔진을 우선 지원하는 AI 독립형 로컬 개발 도구다. 직접 개발을 위한 프로젝트·작업 저장, Git 조회, 수동 작업 공간과 인수인계를 제공한다. 자동 예약, 충돌 해결, 병합, AI 호출은 제공하지 않는다.
 
@@ -18,7 +18,7 @@ npm --offline run verify
 ```
 
 - `help`는 명령 목록과 사용법을 표시한다. 명령을 생략해도 같은 결과가 나온다.
-- `version`은 `package.json`의 현재 후보 버전 `0.2.0-rc.1`을 표시한다.
+- `version`은 `package.json`의 버전 `0.2.0`을 표시한다.
 - `doctor`는 실행 중인 Node.js 버전과 `git --version`의 숫자 버전(예를 들어 2.56.1)을 표시한다. 저장소를 수정하지 않는다. 운영체제가 찾은 Git을 실행하므로 신뢰하는 작업 경로와 PATH를 사용한다. Git을 찾지 못하면 설치와 PATH를 확인한 뒤 터미널을 다시 연다. Node.js 자체가 없으면 CLI를 시작할 수 없다.
 - `verify`는 기존 필수 파일과 요구사항 검사 후 Node 내장 테스트를 모두 실행한다. 파일 누락 시 숨김 디렉터리 `.agents/skills/`가 포함됐는지 확인한다.
 
@@ -26,7 +26,7 @@ CLI 출력만 필요하면 `node src/cli/index.mjs doctor`처럼 직접 호출�
 
 ## 로컬 프로젝트 및 작업 공간
 
-[임시 저장소 실습과 예상 결과](docs/releases/v0.2-rc.md)를 먼저 확인한다. 승인된 로컬 저장소에서만 실행한다. 개인 상태 폴더 DEVPLATFORM_HOME은 대상 저장소 밖에 둔다.
+[임시 저장소 실습과 예상 결과](docs/releases/v0.2-rc.md#임시-프로젝트-실습)를 먼저 확인한다. 승인된 로컬 저장소에서만 실행한다. 개인 상태 폴더 DEVPLATFORM_HOME은 대상 저장소 밖에 둔다.
 
 | 명령 그룹 | 기능과 주의 사항 |
 |---|---|

@@ -40,7 +40,9 @@ AGENTS.md를 직접 전달할 수 있으며 원본 규칙 `docs/standards/DEVELO
 
 ## G03 수동 인수인계
 
-1. 새 사본에서 [후보 실습](../releases/v0.2-rc.md)을 따른다. 상태 경로는 저장소와 분리한다. 소스만 복제해도 기존 프로젝트는 플랫폼을 설치하지 않고 직접 실행할 수 있다.
+1. 새 사본에서 [v0.2.0 설치 및 실습](../releases/v0.2.0.md)을 따른다. 상태 경로는 저장소와 분리한다. 소스만 복제해도 기존 프로젝트는 플랫폼을 설치하지 않고 직접 실행할 수 있다.
 2. CLI 변경은 src/cli/local.mjs, 이력과 계획 승인은 application/registry.mjs의 checkState와 step, 기록 실패는 adapters/state-store.mjs의 update를 추적한다. JSON 원본·작업 사본을 먼저 보관하고 [상태 복구](../development/DP-005.md)를 따른다.
 3. 조회 문제는 [Git 경계](../development/DP-006.md)의 검사 순서, 작업 공간 문제는 [소유권과 파일 대조](../development/DP-007.md)의 report와 verify를 확인한다. 작업을 임의로 삭제하거나 다른 도구의 작업 공간을 가져오지 않는다.
-4. `node --test tests/registry.test.mjs tests/git.test.mjs tests/worktree.test.mjs`와 `npm --offline run verify`를 반복한다. 변경이 있다면 새 SHA를 명시하여 검토와 승인을 받는다. Windows 검증 대기 중이며 DP-008은 시작하지 않는다.
+4. `node --test tests/registry.test.mjs tests/git.test.mjs tests/eol.test.mjs tests/worktree.test.mjs`와 `npm --offline run verify`를 반복한다. 변경이 있다면 새 SHA를 명시하여 검토와 승인을 받는다. [Windows 승인 기준](../development/G03.md)은 a9c3791이다. DP-008은 미착수다.
+
+장애 시 IDE와 작성자를 멈추고 개인 상태 폴더·작업 파일·원본 Git 관리 정보를 먼저 백업한다. 원본에서 `git worktree list --porcelain`과 CLI의 `worktree list`를 비교한다. 불일치 시 정리를 중단한다. 보관한 작업은 recovery의 files에서 필요한 파일만 새 경로로 복사해 보존 브랜치와 대조한다. 관리 파일은 덮어쓰지 않는다. 줄바꿈 문제는 설정 변경 전에 `git inspect`의 첫 결과와 `git ls-files --eol`을 기록한다.
