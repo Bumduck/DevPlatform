@@ -30,7 +30,7 @@ test('version and both example paths agree with instructions, no package depende
   for (const field of ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies']) {
     assert.deepEqual(pkg[field] ?? {}, {});
   }
-  for (const name of ['README.md', 'docs/releases/v0.1-rc.md']) {
+  for (const name of ['README.md', 'docs/releases/v0.2-rc.md']) {
     const text = read(name);
     assert.ok(text.includes(pkg.version));
     for (const profile of ['game', 'game-engine']) {
